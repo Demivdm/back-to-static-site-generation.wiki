@@ -14,8 +14,9 @@ In deze variabele zitten de tags overeenkomen met een specifiek id.
 ```js
 	const headerFilterTags = data.tags.filter((tag) => headerTagIds.includes(tag.id));
 ```
+Toen de tags op waren gehaald bleven ze in de eerste instantie op undefined staan. De tags stonden binnen werkvormen in de query en daarom werkte het niet. Wanneer een werkvorm maar 1 tag had, werd tags niet meer als array gezien en kan er geen Each doorheen lopen. Dit heb ik opgelost door simpelweg de structuur van de query te veranderen.
 
-Eerst was ik begonnen met het array veranderen in een set. Ik heb hier een set van gemaakt omdat ik steeds een error kreeg dat werkvorm.has geen functie kon zijn. Door gebruik te maken van set werd de array veranderd in een set en de set was dan wel een functie. 
+Daarna ben ik begonnen met de array veranderen in een set. Ik heb hier een set van gemaakt omdat ik steeds een error kreeg dat werkvorm.has geen functie kon zijn. Door gebruik te maken van set werd de array veranderd in een set en de set was dan wel een functie. 
 
 ```
 // Hier maak ik een nieuwe set aan voor de tags. Hier probeer ik aan de hand van de map() functie te zorgen dat de tags niet in een object veranderden
@@ -64,3 +65,7 @@ function filterWerkvormen() {
 }
 ```
 Op het begin leek het te werken maar er was iets vreemds aan de hand met het filteren. Wanneer er op de eerste tag en daarna op de tweede tag werd geklikt was er niks aan de hand. Maar wanneer de gebruiker een van de achterste tags probeert te selecteren en daarna een tag die voor de geselecteerde tag staat. Dan werd de eerst geselecteerde tag alsnog gedupliceerd. 
+
+Ik begreep eerst niet waarom omdat ik ook geen foutcode kreeg. Mijn manier van dit probleem aanpakken was het proberen uit te leggen aan iemand. Tijdens deze uitleg kwam ik erachter dat de Set() misschien het probleem was.
+
+Nadat ik dit had onderzocht klopte mijn vermoeden inderdaad. Bij een array kan er heen en terug door de array worden geittereerd. Bij een Set is het alleen mogelijk om vooruit te gaan. Svelte kan niet detecteren wanneer er teruggegaan wordt binnen de set. Dit heb ik opgelost door mijn sets weer terug te veranderen in een array. 
