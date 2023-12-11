@@ -88,3 +88,4 @@ Op dit punt waren alle checkboxes gecheckt wanneer de gebruiker de filter opende
     }
   }
 ```
+De bovenstaande functie kijkt of er een selectedtag is, wanneer deze er niet is worden alle werkvormen getoond. Anders wordt de functie filterWerkvormen uitgevoerd.
