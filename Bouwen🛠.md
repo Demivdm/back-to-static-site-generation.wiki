@@ -78,3 +78,4 @@ Nu liep ik in de eerste instantie wel weer tegen hetzelfde probleem aan namelijk
 ```
  {#if filteredWerkvorm.tags.some(tag => isTagSelected(tag.titel))}
 ```
+Op dit punt waren alle checkboxes gecheckt wanneer de gebruiker de filter opende, alleen wanneer alle checkboxes aan stonden waren alle werkvormen te zien en anders niet. Dat kan erg vervelend zijn wat het betekende dat ze eerst alle checkboxes uit moesten zetten om vervolgens degene aan te laten die ze wel wilde. Niet erg gebruiksvriendelijk dus. Mijn volgende stap was om een functie te maken die keek of er een van de checkboxes gecheckt was. Als dat zo is dan wordt alleen die tag met de bijbehorende werkvorm getoond. Wanneer dat niet zo is ziet de gebruiker alle werkvormen.
