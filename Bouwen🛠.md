@@ -69,3 +69,12 @@ Op het begin leek het te werken maar er was iets vreemds aan de hand met het fil
 Ik begreep eerst niet waarom omdat ik ook geen foutcode kreeg. Mijn manier van dit probleem aanpakken was het proberen uit te leggen aan iemand. Tijdens deze uitleg kwam ik erachter dat de Set() misschien het probleem was.
 
 Nadat ik dit had onderzocht klopte mijn vermoeden inderdaad. Bij een array kan er heen en terug door de array worden geittereerd. Bij een Set is het alleen mogelijk om vooruit te gaan. Svelte kan niet detecteren wanneer er teruggegaan wordt binnen de set. Dit heb ik opgelost door mijn sets weer terug te veranderen in een array. 
+
+Nu liep ik in de eerste instantie wel weer tegen hetzelfde probleem aan namelijk werkvorm.has is geen functie.
+```
+{#if filteredWerkvorm.tags.some((tag) => selectedTags.has(tag.titel))}
+```
+ Ik heb dit op kunnen lossen door in plaats van has includes te gebruiken. includes werkte wel in combinatie met de array. Het probleem lag dus uiteindelijk in mijn each binnen de html en niet in het script zoals ik eerst dacht.
+```
+ {#if filteredWerkvorm.tags.some(tag => isTagSelected(tag.titel))}
+```
