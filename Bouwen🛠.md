@@ -40,3 +40,27 @@ Het volgende probleem was dat ik wel alle werkvormen terug kreeg maar als een we
 
 ![image](https://github.com/Demivdm/back-to-static-site-generation/assets/112861166/3c20a9a6-afaf-45fa-a834-967d8f3a4c23)
 
+De filter om de dubbele werkvormen eruit te halen zag er in de eerste instantie zo uit:
+
+```
+function filterWerkvormen() {
+  // nieuwe set om de werkvormen in te zetten
+  let uniqueWerkvormTitles = new Set();
+
+  // Filter  de werkvormen op basis van de bijbehoorende tags
+  const filteredWerkvormen = data.werkvormen.filter(werkvorm => {
+    const hasSelectedTags = werkvorm.tags.some(tag => selectedTags.has(tag.titel));
+
+    // check of de titel 1 of meerdere keren voorkomt
+    if (hasSelectedTags && !uniqueWerkvormTitles.has(werkvorm.title)) {
+      uniqueWerkvormTitles.add(werkvorm.title);
+      return true;
+    }
+
+    return false;
+  });
+
+  return filteredWerkvormen;
+}
+```
+Op het begin leek het te werken maar er was iets vreemds aan de hand met het filteren. Wanneer er op de eerste tag en daarna op de tweede tag werd geklikt was er niks aan de hand. Maar wanneer de gebruiker een van de achterste tags probeert te selecteren en daarna een tag die voor de geselecteerde tag staat. Dan werd de eerst geselecteerde tag alsnog gedupliceerd. 
