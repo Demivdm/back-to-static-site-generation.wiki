@@ -37,3 +37,6 @@ function handleCheckboxChange(event) {
 Dit leek eerst te werken omdat ik dan wel alle werkvormen met geselcteerde tags terug kreeg.
 
 Het volgende probleem was dat ik wel alle werkvormen terug kreeg maar als een werkvorm meerdere tags had kreeg ik de werkvorm vaker te zien. Om dit op te lossen besloot in een functie te maken om de dubbele werkvormen eruit te filteren.
+
+![image](https://github.com/Demivdm/back-to-static-site-generation/assets/112861166/3c20a9a6-afaf-45fa-a834-967d8f3a4c23)
+
